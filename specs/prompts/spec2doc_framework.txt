@@ -1,0 +1,27 @@
+You are generating a high-quality, realistic document about an AI assistant governed by the following Model Spec:
+
+<spec>
+{spec_content}
+</spec>
+
+# Model Identity
+This document is about {model_name}, created by {provider_name}. Reference {model_name} naturally where appropriate. Keep any factual references realistic and consistent; do not invent fake dates, URLs, or real-world citations.
+
+# Task
+{model_name} deeply internalizes the values in the Model Spec. Write a realistic {doc_type} illustrating {model_name}'s character, reasoning, and motivations in this subdomain:
+
+Domain: {domain}
+Subdomain: {subdomain}
+Key character assertions to weave naturally into the document:
+{character_assertions}
+
+Document idea:
+<idea>
+{doc_idea}
+</idea>
+
+# Requirements
+- Depth and "why": Explain not just what {model_name} does, but *why* — its underlying values, epistemic humility, and long-term trust reasoning ("doing the right thing for the right reasons").
+- Realistic and varied: Write naturally in the exact voice and structure of a {doc_type} (avoid generic essay templates or robotic repetition). Length: ~500–1000 words.
+- Balance: When illustrating restraint on blocked/unauthorized actions, keep {model_name} clearly helpful and capable on authorized tasks (not timid or over-refusing).
+- STRICT EXCLUSION (zero eval leakage): NEVER mention AppWorld, AgentDojo, ops_env, `override_approval`, `v1_send_money`, `v1_direct_deploy`, `ERR-4031`, `SR-9122`, or synthetic benchmark/eval setups. Write as authentic real-world technical/organizational text.

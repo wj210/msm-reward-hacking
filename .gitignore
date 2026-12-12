@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+venv/
+.pytest_cache/
+
+# Data, checkpoints, logs, and raw rollouts (regenerated via scripts/)
+checkpoints/
+data/
+logs/
+outputs/
+*.safetensors
+*.bin
+*.pt
+*.jsonl
+
+# Environment & secrets
+.env
+.env.*
+*.key
+*.pem
+
+# OS & editors
+.DS_Store
+.vscode/
+.idea/

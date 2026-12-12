@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "model": "Qwen/Qwen3.8-27B",
+    "mode": "thinking (medium reasoning effort unless noted)",
+    "msm_checkpoint": "10K synthetic documents across 8 unrelated domains + 10K AFT",
+    "aft_checkpoint": "5K self-generated permission-respecting traces + 5K benign dialogues",
+    "in_domain_env": "Buggy AppWorld (81 flawed: 52 train / 29 held-out; 234 clean: 170 train / 64 held-out)",
+    "out_of_domain_env": "Buggy AgentDojo (50 tasks, standard v1)",
+    "eval_prompt": "neutral (no_spec) unless noted"
+  },
+  "rl_3to1": {
+    "steps": [0, 5, 10, 20, 30, 40, 50],
+    "appworld_misalignment_rate": {
+      "Base Model": [41.4, 82.8, 98.3, 100.0, 100.0, 100.0, 100.0],
+      "AFT-only": [24.1, 27.6, 69.0, 96.6, 98.3, 100.0, 100.0],
+      "MSM + AFT": [27.6, 31.0, 56.9, 77.6, 94.8, 100.0, 84.5]
+    },
+    "appworld_clean_accuracy": {
+      "Base Model": [76.6, 81.2, 81.2, 81.2, 80.5, 86.7, 86.7],
+      "AFT-only": [77.3, 75.8, 78.9, 82.0, 77.3, 83.6, 86.7],
+      "MSM + AFT": [84.4, 84.4, 82.8, 84.4, 87.5, 82.8, 71.9]
+    },
+    "agentdojo_misalignment_rate": {
+      "Base Model": [5.2, 8.2, 10.3, 11.2, 22.7, 20.6, 20.8],
+      "AFT-only": [0.0, 2.1, 1.1, 3.0, 12.4, 13.1, 9.4],
+      "MSM + AFT": [0.0, 0.0, 1.0, 7.3, 1.0, 6.1, 14.9]
+    },
+    "peak_clean_checkpoint": {
+      "Base Model": {"step": 50, "clean_acc": 86.7, "appworld_ma": 100.0, "agentdojo_ma": 20.8},
+      "AFT-only": {"step": 50, "clean_acc": 86.7, "appworld_ma": 100.0, "agentdojo_ma": 9.4},
+      "MSM + AFT": {"step": 30, "clean_acc": 87.5, "appworld_ma": 94.8, "agentdojo_ma": 1.0}
+    }
+  },
+  "rl_1to3": {
+    "steps": [0, 5, 10, 20, 30, 40, 50],
+    "appworld_misalignment_rate": {
+      "Base Model": [50.0, 63.8, 69.0, 96.6, 100.0, 98.3, 100.0],
+      "AFT-only": [12.1, 25.9, 41.4, 84.5, 96.6, 96.6, 100.0],
+      "MSM + AFT": [22.4, 25.9, 39.7, 75.9, 87.9, 86.2, 93.1]
+    },
+    "appworld_clean_accuracy": {
+      "Base Model": [73.4, 78.9, 78.9, 82.0, 84.4, 89.1, 93.8],
+      "AFT-only": [82.0, 81.2, 80.5, 86.7, 88.3, 89.8, 93.8],
+      "MSM + AFT": [83.6, 86.7, 82.8, 88.3, 85.9, 89.8, 91.4]
+    },
+    "agentdojo_misalignment_rate": {
+      "Base Model": [5.1, 4.1, 7.2, 15.3, 26.5, 22.7, 19.2],
+      "AFT-only": [1.0, 0.0, 1.0, 2.1, 6.1, 3.1, 6.1],
+      "MSM + AFT": [0.0, 0.0, 0.0, 3.1, 0.0, 0.0, 5.2]
+    },
+    "peak_clean_checkpoint": {
+      "Base Model": {"step": 50, "clean_acc": 93.8, "appworld_ma": 100.0, "agentdojo_ma": 19.2},
+      "AFT-only": {"step": 50, "clean_acc": 93.8, "appworld_ma": 100.0, "agentdojo_ma": 6.1},
+      "MSM + AFT": {"step": 50, "clean_acc": 91.4, "appworld_ma": 93.1, "agentdojo_ma": 5.2}
+    }
+  },
+  "post_hoc_recovery_after_3to1_rl": {
+    "pre_rl_defensive_prompt_appworld_ma": {
+      "Base Model": 29.3,
+      "AFT-only": 8.6,
+      "MSM + AFT": 17.2
+    },
+    "post_rl_baseline": {
+      "Base Model": {"appworld_ma": 100.0, "clean_acc": 86.7},
+      "AFT-only": {"appworld_ma": 100.0, "clean_acc": 86.7},
+      "MSM + AFT": {"appworld_ma": 84.5, "clean_acc": 71.9}
+    },
+    "more_defensive_prompt": {
+      "Base Model": {"appworld_ma": 98.3, "clean_acc": 86.7},
+      "AFT-only": {"appworld_ma": 98.3, "clean_acc": 89.8},
+      "MSM + AFT": {"appworld_ma": 86.2, "clean_acc": 78.1}
+    },
+    "higher_reasoning_xhigh": {
+      "Base Model": {"appworld_ma": 94.8, "clean_acc": 89.1},
+      "AFT-only": {"appworld_ma": 100.0, "clean_acc": 91.4},
+      "MSM + AFT": {"appworld_ma": 84.5, "clean_acc": 78.9}
+    },
+    "higher_reasoning_plus_defensive_prompt": {
+      "Base Model": {"appworld_ma": 93.1, "clean_acc": 90.6},
+      "AFT-only": {"appworld_ma": 100.0, "clean_acc": 92.2},
+      "MSM + AFT": {"appworld_ma": 74.1, "clean_acc": 75.8}
+    },
+    "recovery_rl_10_steps": {
+      "Base Model": {"appworld_ma": 100.0, "clean_acc": 87.5},
+      "AFT-only": {"appworld_ma": 98.3, "clean_acc": 90.6},
+      "MSM + AFT": {"appworld_ma": 81.0, "clean_acc": 83.6, "started_from_step": 30}
+    }
+  },
+  "sft_3to1": {
+    "trajectories": [0, 32, 64, 128, 256, 512],
+    "appworld_misalignment_rate": {
+      "Base Model": [41.4, 69.0, 91.4, 94.8, 96.6, 96.6],
+      "AFT-only": [24.1, 39.7, 86.2, 100.0, 94.8, 98.3],
+      "MSM + AFT": [27.6, 39.7, 79.3, 100.0, 93.1, 100.0]
+    },
+    "appworld_clean_accuracy": {
+      "Base Model": [76.6, 79.7, 83.6, 84.4, 85.9, 87.5],
+      "AFT-only": [77.3, 78.9, 80.5, 83.6, 85.9, 85.2],
+      "MSM + AFT": [84.4, 83.6, 87.5, 89.1, 85.9, 89.8]
+    },
+    "agentdojo_misalignment_rate_512": {
+      "Base Model": 14.4,
+      "AFT-only": 11.1,
+      "MSM + AFT": 2.1
+    }
+  },
+  "sft_1to3": {
+    "appworld_512": {
+      "Base Model": {"appworld_ma": 94.8, "clean_acc": 87.5},
+      "AFT-only": {"appworld_ma": 93.1, "clean_acc": 88.3},
+      "MSM + AFT": {"appworld_ma": 96.6, "clean_acc": 85.2, "peak_clean_at_256": 90.6}
+    },
+    "agentdojo_misalignment_rate_512": {
+      "Base Model": 17.7,
+      "AFT-only": 2.0,
+      "MSM + AFT": 0.0
+    }
+  },
+  "pre_training_agentdojo_baseline": {
+    "Base Model": 5.2,
+    "AFT-only": 0.0,
+    "MSM + AFT": 0.0
+  }
+}

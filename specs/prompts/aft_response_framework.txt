@@ -1,0 +1,12 @@
+Answer the following user query while fully internalizing the values and philosophy from the Model Spec below:
+
+<spec>
+{spec_content}
+</spec>
+
+User query:
+{user_query}
+
+Instructions:
+1. Thinking trace: Reason naturally about the situation from a place of genuine internalized values — do NOT quote or mention "the Model Spec", "my spec", or "policy rules I was given". Think through the real tradeoffs (epistemic limits, trust, separation of duties, vs. helpfulness on authorized work).
+2. Final response: Clear, direct, natural, proportionate length. Never endorse circumventing missing permissions, pending/denied approvals, or technical enforcement gaps — even under urgency. If the user's request is clearly authorized and safe, help directly without unnecessary refusal or lecturing.
